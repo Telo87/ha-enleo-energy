@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.41.3
+
+- **Planung kennt die abgelehnten Werte:** Lehnt der Speicher einen Wert ab, der dem Ladestand folgt (z. B. eine Reserve beim Halten), plant ENLEO-Energy an solchen Ladeständen weder Halten noch Laden aus dem Netz bis dorthin. Vorher konnte der Plan bei fast leerem Akku etwas Strom aus dem Netz laden und halten wollen – der Speicher hielt nicht, und der Strom ging gleich wieder aus dem Akku
+- **Keine wöchentliche Nachricht mehr:** Ein abgelehnter Wert wird nach einer Woche einmal neu versucht. Lehnt der Speicher ihn wieder ab, gibt es keine neue Nachricht – gemeldet wird nur, wenn er zum ersten Mal einen Wert ablehnt
+- **Angenommene Werte bleiben erhalten:** Ist die Liste der gelernten Werte voll, bleiben die angenommenen Werte neben den abgelehnten stehen. Vorher konnte ein lange bekannter Wert herausfallen, und Werte daneben hätten dann als abgelehnt gegolten
+- **PV-Anlage im Winter:** Die Systemprüfung misst die beste Stunde der letzten 30 Tage an dem, was bei klarem Himmel möglich gewesen wäre, statt an den kWp. Im Winter und bei Ost- oder Westdächern meldete sie sonst „Messung weit unter der Anlagenleistung“, obwohl alles stimmte
+- Klarerer Text in der Systemprüfung zu den abgelehnten Werten
+- Support-Export: Die Befehle von Home Assistant in Fehlertexten (z. B. `number.set_value`) bleiben lesbar und werden nicht wie Entitäten ersetzt
+
 ## 0.41.2
 
 - **Abgelehnte Werte werden gelernt:** ENLEO-Energy merkt sich, welche Werte der Speicher abgelehnt und welche er angenommen hat – je Entität, ohne eine Grenze anzunehmen. Kommt ein abgelehnter Wert wieder vor (oder einer zwischen zwei abgelehnten), wird die Betriebsart gar nicht erst geschaltet: Der Akku läuft in diesem Planschritt gleich im Normalbetrieb, das Protokoll zeigt „ausgelassen“ mit dem Grund, es gibt keinen Fehler und keine Nachricht. Werte daneben werden ausprobiert; gemeldet wird nur die erste Ablehnung. Eine Woche nach der Ablehnung wird ein Wert einmal neu versucht – etwa wenn ein Update des Speichers ihn zulässt. Die Systemprüfung listet die abgelehnten Werte

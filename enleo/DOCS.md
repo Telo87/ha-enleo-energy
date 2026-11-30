@@ -43,7 +43,9 @@ Die Seite **Systemprüfung** (unter Verwaltung) prüft, ob alles vorhanden und p
 passenden Einstellung. Geprüft werden unter anderem:
 
 - ob die gewählten Sensoren existieren, die richtige Einheit und eine Langzeitstatistik haben und aktuelle Werte liefern,
-- ob die gemessene Höchstleistung jeder PV-Anlage zur eingetragenen kWp-Leistung passt,
+- ob die gemessenen Stundenwerte jeder PV-Anlage zur eingetragenen kWp-Leistung passen: nach oben gemessen an den kWp,
+  nach unten an dem, was bei klarem Himmel in den letzten 30 Tagen möglich gewesen wäre – im Winter und bei Ost- oder
+  Westdächern ist das weit weniger als die kWp,
 - ob die **Vorzeichen** stimmen: bei großem PV-Überschuss muss die Netzleistung Einspeisung zeigen und die Batterie laden,
 - ob Aufschlag, Mehrwertsteuer, Einspeisevergütung und Batteriedaten in einem üblichen Bereich liegen,
 - ob die **Energiebilanz** der letzten 14 Tage aufgeht: PV + Netzbezug − Einspeisung − Hausverbrauch muss
@@ -747,8 +749,11 @@ Mit **Akku automatisch nach Plan schalten** übernimmt ENLEO-Energy:
   angenommen (ein Speicher kann z. B. 0 und 8 annehmen, aber nichts dazwischen). Kommt ein abgelehnter Wert wieder vor
   oder einer zwischen zwei abgelehnten, ohne dass dazwischen einer angenommen wurde, schaltet ENLEO-Energy die
   Betriebsart gar nicht erst: Der Planschritt läuft gleich im Normalbetrieb, im Protokoll als „ausgelassen“, ohne Fehler
-  und ohne Nachricht. Werte daneben werden ausprobiert; gemeldet wird nur die erste Ablehnung einer Entität. Eine Woche
-  nach der Ablehnung wird ein Wert einmal neu versucht. Die Systemprüfung zeigt, welche Werte gerade als abgelehnt gelten.
+  und ohne Nachricht. Folgt der Wert dem Ladestand (z. B. eine Reserve beim Halten), plant ENLEO-Energy an solchen
+  Ladeständen weder Halten noch Laden aus dem Netz bis dorthin – der Strom ginge sonst gleich wieder aus dem Akku. Werte
+  daneben werden ausprobiert. Gemeldet wird nur, wenn der Speicher zum ersten Mal einen Wert dieser Entität ablehnt. Eine
+  Woche nach der Ablehnung wird ein Wert einmal neu versucht; lehnt der Speicher ihn wieder ab, gibt es keine neue
+  Nachricht. Die Systemprüfung zeigt, welche Werte gerade als abgelehnt gelten.
 - Die Betriebsart steht fest, sobald der Schritt beginnt. Rechnet der Plan zwischendurch neu (alle 5 Minuten), wird
   erst zum nächsten Schritt umgeschaltet – der Speicher springt nicht hin und her.
 - Ist beim Laden der geplante Zielladestand erreicht, wird bis zum Ende des Schritts gehalten.
@@ -783,7 +788,7 @@ auf dem Handy schon weggewischt sind. Unter **Was gemeldet wird** lässt sich je
 
 | Anlass | wann |
 | --- | --- |
-| Steuerung fehlgeschlagen | ein Wechsel der Betriebsart schlägt auch beim zweiten Versuch fehl, der Speicher lehnt einen Wert ab, oder er ist länger als 15 Minuten nicht erreichbar (derselbe Fehler höchstens einmal pro Stunde; kurze Aussetzer werden nur im Protokoll vermerkt) |
+| Steuerung fehlgeschlagen | ein Wechsel der Betriebsart schlägt auch beim zweiten Versuch fehl, der Speicher lehnt zum ersten Mal einen Wert ab, oder er ist länger als 15 Minuten nicht erreichbar (derselbe Fehler höchstens einmal pro Stunde; kurze Aussetzer werden nur im Protokoll vermerkt) |
 | Akku folgt nicht | der Befehl kam an, aber der Akku entlädt trotz Halten oder lädt nicht – auch nach erneutem Schalten; er läuft dann im Normalbetrieb (einmal je Schaltung) |
 | Kein Plan | seit einer Stunde gibt es keinen gültigen Plan |
 | Preise für morgen fehlen | um 15 Uhr sind die Börsenpreise für morgen noch nicht da |
