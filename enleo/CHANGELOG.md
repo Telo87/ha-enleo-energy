@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.41.4
+
+- **Regelung des Speichers richtig gelernt:** Den Netzbezug, den die Regelung des Speichers übrig lässt, während der Akku das Haus versorgt, lernt ENLEO-Energy nur noch aus Stunden, in denen der Akku normal lief und entladen hat. Gehaltene oder aus dem Netz geladene Stunden zählten bisher mit – dort versorgt das Netz das Haus, und der gelernte Netzbezug wurde viel zu groß. Plan, Nachrechnung auf der Seite Ersparnis und „Gelernt“ zeigen dadurch wieder den echten Wert. Die Empfehlungen und die angezeigte Ersparnis waren davon nicht betroffen
+- **Weniger Schaltungen beim Laden:** Erreicht ein Ladeschritt sein Ziel kurz vor seinem Ende und lädt der nächste Schritt ohnehin weiter, lädt der Akku durch, statt für ein bis zwei Minuten zu halten. Manche Speicher brauchen nach einem Wechsel einige Minuten, bis sie wieder laden
+
 ## 0.41.3
 
 - **Planung kennt die abgelehnten Werte:** Lehnt der Speicher einen Wert ab, der dem Ladestand folgt (z. B. eine Reserve beim Halten), plant ENLEO-Energy an solchen Ladeständen weder Halten noch Laden aus dem Netz bis dorthin. Vorher konnte der Plan bei fast leerem Akku etwas Strom aus dem Netz laden und halten wollen – der Speicher hielt nicht, und der Strom ging gleich wieder aus dem Akku

@@ -339,9 +339,11 @@ Kein Speicher folgt dem Haus ohne Verzögerung. Während der Akku das Haus verso
 Während er aus dem PV-Überschuss lädt, geht ein kleiner Teil an ihm vorbei ins Netz.
 
 ENLEO-Energy lernt das selbst aus den Messwerten der letzten zwei Wochen, getrennt für beide Fälle: aus den Stunden
-ohne PV, in denen der Akku für die ganze Stunde reichte, und aus den Stunden, in denen der Überschuss den noch nicht
-vollen Akku geladen hat. Für jeden Fall entsteht ein Grundwert und ein Anteil, der mit der Energie wächst, die der
-Akku gerade liefert oder aufnimmt. Stunden, in denen das E-Auto lädt, bleiben außen vor.
+ohne PV, in denen der Akku im Normalbetrieb lief, für die ganze Stunde reichte und dabei entladen hat, und aus den
+Stunden, in denen der Überschuss den noch nicht vollen Akku geladen hat. Für jeden Fall entsteht ein Grundwert und ein
+Anteil, der mit der Energie wächst, die der Akku gerade liefert oder aufnimmt. Stunden, in denen das E-Auto lädt, und
+Stunden, in denen ENLEO-Energy den Akku gehalten oder aus dem Netz geladen hat, bleiben außen vor – dann versorgt das
+Netz das Haus, und das sagt nichts über die Regelung.
 
 Das Gelernte steht im Plan (Netzbezug in den Stunden, in denen der Akku arbeitet) und in der Nachrechnung auf der
 Seite Ersparnis. An den Empfehlungen ändert es nichts, weil es mit und ohne Plan gleich anfällt. Zeigt die Anlage
@@ -756,7 +758,8 @@ Mit **Akku automatisch nach Plan schalten** übernimmt ENLEO-Energy:
   Nachricht. Die Systemprüfung zeigt, welche Werte gerade als abgelehnt gelten.
 - Die Betriebsart steht fest, sobald der Schritt beginnt. Rechnet der Plan zwischendurch neu (alle 5 Minuten), wird
   erst zum nächsten Schritt umgeschaltet – der Speicher springt nicht hin und her.
-- Ist beim Laden der geplante Zielladestand erreicht, wird bis zum Ende des Schritts gehalten.
+- Ist beim Laden der geplante Zielladestand erreicht, wird bis zum Ende des Schritts gehalten – außer der nächste
+  Schritt lädt ohnehin weiter: Dann lädt der Akku durch, statt für die letzten Minuten kurz zu halten.
 - „Akku halten“ hält den Ladestand vom Beginn des Haltens (steigt er durch PV, den höheren).
 - **Folgt der Akku?** Drei Minuten nach dem Schalten prüft ENLEO-Energy, ob der Akku tut, was geschaltet wurde: Bei
   „Akku halten“ darf er nicht nennenswert entladen, bei „Aus dem Netz laden“ muss er laden (bis kurz vor dem
