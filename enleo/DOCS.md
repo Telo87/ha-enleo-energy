@@ -222,14 +222,22 @@ Heizstab sind steuerbar und werden später gezielt eingeplant. Vergleichsmaßsta
 
 ## Planung
 
-Ganz oben auf der Übersicht steht der Tag auf einen Blick: wie viel PV heute noch erwartet wird (abends: morgen), wie
-lange der Akku reicht und wann der Strom in den nächsten 24 Stunden am günstigsten ist.
+Ganz oben auf der Übersicht steht der Tag auf einen Blick: wie viel PV heute noch erwartet wird, was diesen Monat
+gespart wurde und wann der Strom in den nächsten 24 Stunden am günstigsten ist.
 
-Die vier Arten von Energie haben auf allen Seiten dieselbe Farbe: PV orange, Akku grün, Netz grau, Haus und Verbrauch
-violett.
+Die Zeitleiste der Übersicht zeigt die nächsten 12 Stunden, ab 16 Uhr bis 8 Uhr am nächsten Morgen – so ist die Nacht,
+in der Laden und Halten entschieden werden, ganz zu sehen. Unter den Uhrzeiten steht der Ladestand des Akkus laut Plan:
+jetzt, bei jedem Wechsel der Betriebsart und am Ende. Kleine Symbole zeigen die Bewölkung laut Wetterprognose (Sonne,
+teils bewölkt, bedeckt, nachts Mond).
 
-Unter der Zeitleiste der Übersicht zeigen kleine Symbole die Bewölkung laut Wetterprognose (Sonne, teils bewölkt,
-bedeckt, nachts Mond).
+Die Farben bedeuten auf allen Seiten dasselbe:
+
+- **Energie:** PV orange, Akku grün, Netz grau, Haus und Verbrauch violett.
+- **Betriebsarten:** Normalbetrieb grün, „Akku halten“ orange und schraffiert, „Aus dem Netz laden“ blau.
+- **Strompreise:** das günstigste Drittel eines Tages grün, das teuerste rot, dazwischen blau.
+
+Die Werte eines Diagramms zeigt der Mauszeiger, auf dem Handy ein Tippen (ein zweites Tippen auf dieselbe Stelle
+öffnet den Tag), mit der Tastatur die Pfeiltasten, nachdem das Diagramm mit der Tabulatortaste gewählt wurde.
 
 Die Seite **Planung** rechnet alle 5 Minuten den günstigsten Fahrplan für den Heimspeicher bis zum Ende
 der bekannten Strompreise (die Preise für morgen erscheinen gegen 13 Uhr). **„Warum dieser Plan?“** erklärt
@@ -247,10 +255,10 @@ Für jeden Planschritt gibt es drei Möglichkeiten:
 | Aus dem Netz laden | Günstiger Netzstrom wird eingespeichert, weil er später teureren Netzstrom ersetzt |
 
 Grundlage sind die genaueste PV-Prognose, die Verbrauchsprognose (ohne E-Auto und Heizstab), der
-aktuelle Ladezustand, die Akku-Daten (Einstellungen › Akku) und die Strompreise. Energie, die am
+aktuelle Ladestand, die Akku-Daten (Einstellungen › Akku) und die Strompreise. Energie, die am
 Ende noch im Akku ist, wird mit einem vorsichtigen Preis bewertet, damit der Plan den Akku nicht
-künstlich leerfährt. Umgeschaltet wird nur, wenn es über den ganzen Zeitraum mindestens den **Mindestnutzen eines
-Eingriffs** spart (Einstellungen › Akku, voreingestellt 5 ct). Kleinere Vorteile liegen innerhalb der
+künstlich leerfährt. Umgeschaltet wird nur, wenn es über den ganzen Zeitraum mindestens den Wert unter **Halten oder Laden erst ab**
+spart (Einstellungen › Akku, voreingestellt 5 ct, im Folgenden „Mindestnutzen“). Kleinere Vorteile liegen innerhalb der
 Prognoseungenauigkeit; der Akku bleibt dann im Normalbetrieb. Wer weniger Eingriffe möchte, stellt den Wert höher.
 
 Mit der Einstellung **Vorsicht beim PV-Ertrag** (Einstellungen › Akku) rechnet der Planer mit weniger Sonne, als die eigene

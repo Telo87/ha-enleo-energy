@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.42.0
+
+- **Überarbeitetes Erscheinungsbild:** eine eigene Schrift (Barlow, mitgeliefert) mit schmalen Ziffern für Messwerte, Kennzahlen als eine Zeile mit Trennlinien statt einzelner Kacheln, flache Flächen ohne Verläufe und Schatten, Symbole ohne farbige Quadrate, Markierungen statt runder Pillen. Die Farben bleiben, wie sie waren; „Akku halten“ ist zusätzlich schraffiert und so auch ohne Farbe vom Normalbetrieb zu unterscheiden
+- **Die Nacht auf einen Blick:** Die Zeitleiste der Übersicht reicht ab 16 Uhr bis 8 Uhr am nächsten Morgen und zeigt den Ladestand laut Plan – jetzt, bei jedem Wechsel der Betriebsart und am Ende
+- **Ruhiger:** Seiten, Diagramme und Zahlen erscheinen sofort, ohne Einblenden, Aufbauen und Hochzählen; Dauer-Animationen (pulsierende Markierungen, Ring, „Atmen“) sind weg. Startbildschirm, Logo und die Punkte im Energiefluss bleiben
+- **Bedienung:** Diagrammwerte lassen sich auf dem Handy antippen und mit der Tastatur (Pfeiltasten) ablesen; auf dem iPhone reagieren Knöpfe beim Antippen sichtbar; alle Felder der Einstellungen sind für Screenreader beschriftet; klickbare Zeilen sind mit der Tastatur erreichbar; das Menü auf dem Handy lässt sich mit Esc schließen; jede Seite hat ihren eigenen Titel; ein Link „Zum Inhalt springen“ für die Tastatur
+- **Lesbarer:** keine Schrift unter 12 px, stärkere Ränder von Eingabefeldern und Schaltern, besser lesbare Zähler in Rot und Orange (auch im dunklen Design), Zahl und Einheit brechen nicht mehr um („16,2 kWh“)
+- **Texte:** kürzere Sätze, einheitliche Begriffe (Akku, Ladestand), Empfehlungen mit deutschem Dezimalkomma („20,7 ct/kWh“), Fehler nennen zuerst die Folge und dann die technischen Details
+- **Kleine Fehler:** Die Knöpfe im Auswahlfeld für Entitäten sprangen beim Antippen nach unten; auf dem Handy lag ein grauer Streifen am linken Rand; die Suche in Tabellen vergrößerte auf dem iPhone die Seite; das Datei-Feld beim Import war englisch; die Seite Benachrichtigungen ohne Lizenz zeigte einen Fehler
+
 ## 0.41.4
 
 - **Regelung des Speichers richtig gelernt:** Den Netzbezug, den die Regelung des Speichers übrig lässt, während der Akku das Haus versorgt, lernt ENLEO-Energy nur noch aus Stunden, in denen der Akku normal lief und entladen hat. Gehaltene oder aus dem Netz geladene Stunden zählten bisher mit – dort versorgt das Netz das Haus, und der gelernte Netzbezug wurde viel zu groß. Plan, Nachrechnung auf der Seite Ersparnis und „Gelernt“ zeigen dadurch wieder den echten Wert. Die Empfehlungen und die angezeigte Ersparnis waren davon nicht betroffen
